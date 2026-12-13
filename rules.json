@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "rulesVersion": "2026-10-16.1",
+  "rulesVersion": "2026-12-14.1",
   "minAppVersion": "0.1.0",
   "platforms": {
     "youtube": {
@@ -100,7 +100,9 @@
           "a[href^=\"https://play.google.com/store\"]",
           "div._acc8._abpk",
           "div._abpk:has(svg[aria-label=\"Close\"])",
-          "div._abpk:has(svg[aria-label=\"닫기\"])"
+          "div._abpk:has(svg[aria-label=\"닫기\"])",
+          "div._abpk:has(svg[aria-label=\"閉じる\"])",
+          "div._abpk:has(svg[aria-label=\"關閉\"])"
         ],
         "blockPaths": [],
         "collapse": []
@@ -131,6 +133,22 @@
           "blockPaths": [],
           "collapse": [
             "html[data-less-path=\"/\"] article[data-less-unfollowed]:has(a[href*=\"/reel/\"])"
+          ],
+          "data": [
+            {
+              "in": "xdt_api__v1__feed__timeline__connection",
+              "list": "edges",
+              "drop": {
+                "eq": [
+                  "node.explore_story.media.product_type",
+                  "clips"
+                ]
+              },
+              "end": {
+                "has": "node.end_of_feed_demarcator"
+              },
+              "more": "page_info.has_next_page"
+            }
           ]
         },
         "explore": {
@@ -139,7 +157,9 @@
             "html[data-less-path^=\"/explore\"] main a[href*=\"/p/\"]",
             "html[data-less-path^=\"/explore\"] main a[href*=\"/reel/\"]",
             "html[data-less-path=\"/explore/\"] [role=\"progressbar\"]",
-            "html[data-less-path=\"/explore/\"] svg[aria-label=\"Loading...\"]"
+            "html[data-less-path=\"/explore/\"] svg[aria-label=\"Loading...\"]",
+            "html[data-less-path=\"/explore/\"] svg[aria-label^=\"読み込み中\"]",
+            "html[data-less-path=\"/explore/\"] svg[aria-label^=\"載入中\"]"
           ],
           "blockPaths": [],
           "collapse": []
@@ -152,6 +172,29 @@
           "blockPaths": [],
           "collapse": [
             "html[data-less-path=\"/\"] article[data-less-ad]"
+          ],
+          "data": [
+            {
+              "in": "xdt_api__v1__feed__timeline__connection",
+              "list": "edges",
+              "drop": {
+                "any": [
+                  {
+                    "has": "node.ad"
+                  },
+                  {
+                    "has": "node.explore_story.ad"
+                  }
+                ]
+              }
+            },
+            {
+              "in": "xdt_injected_story_units",
+              "list": "ad_media_items",
+              "drop": {
+                "has": "ad_id"
+              }
+            }
           ]
         },
         "suggested": {
@@ -163,6 +206,34 @@
             "html[data-less-path=\"/\"] article[data-less-unfollowed]:not([data-less-ad]):not(:has(a[href*=\"/reel/\"]))",
             "html[data-less-path=\"/\"] main article ~ :not(article):has(a[href*=\"/explore/people\"])",
             "html[data-less-path=\"/\"] main :not(article):has(a[href*=\"/explore/people\"]):has(~ article)"
+          ],
+          "data": [
+            {
+              "in": "xdt_api__v1__feed__timeline__connection",
+              "list": "edges",
+              "drop": {
+                "has": "node.suggested_users"
+              }
+            },
+            {
+              "in": "xdt_api__v1__feed__timeline__connection",
+              "list": "edges",
+              "drop": {
+                "all": [
+                  {
+                    "has": "node.explore_story"
+                  },
+                  {
+                    "not": {
+                      "eq": [
+                        "node.explore_story.media.product_type",
+                        "clips"
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
           ]
         },
         "suggested_reels": {
@@ -180,6 +251,8 @@
         "hide": [],
         "hideUi": [
           "a[href*=\"download-the-x-app\"]",
+          "[role=\"dialog\"] > div:has(> a[href*=\"launch_app_store\"])",
+          "a[href*=\"launch_app_store\"]",
           "a[href^=\"https://apps.apple.com/\"]",
           "a[href^=\"https://itunes.apple.com/\"]",
           "a[href^=\"https://play.google.com/store\"]"
@@ -192,8 +265,47 @@
           "hide": [],
           "hideUi": [
             "html[data-less-path^=\"/explore\"] [data-testid=\"primaryColumn\"] section",
-            "html[data-less-path^=\"/explore\"] [data-testid=\"trend\"]"
+            "html[data-less-path^=\"/explore\"] [data-testid=\"trend\"]",
+            "html[data-less-path^=\"/explore\"] [data-testid=\"primaryColumn\"] [data-testid=\"error-detail\"]",
+            "html[data-less-path^=\"/explore\"] [data-testid=\"TopNavBar\"] nav",
+            "html[data-less-path^=\"/explore\"] main section",
+            "html[data-less-path^=\"/explore\"] main [role=\"tablist\"]"
           ],
+          "blockPaths": [],
+          "collapse": []
+        },
+        "ads": {
+          "hide": [],
+          "hideUi": [],
+          "blockPaths": [],
+          "collapse": []
+        },
+        "search": {
+          "hide": [],
+          "hideUi": [
+            "a[href=\"/explore\"]"
+          ],
+          "blockPaths": [
+            {
+              "pattern": "^/explore",
+              "redirect": "/home"
+            },
+            {
+              "pattern": "^/search",
+              "redirect": "/home"
+            }
+          ],
+          "collapse": []
+        },
+        "for_you": {
+          "hide": [],
+          "hideUi": [],
+          "blockPaths": [],
+          "collapse": []
+        },
+        "related": {
+          "hide": [],
+          "hideUi": [],
           "blockPaths": [],
           "collapse": []
         }
