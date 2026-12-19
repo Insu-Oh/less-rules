@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "rulesVersion": "2026-12-14.1",
+  "rulesVersion": "2026-12-19.2",
   "minAppVersion": "0.1.0",
   "platforms": {
     "youtube": {
@@ -62,12 +62,16 @@
           "hide": [],
           "hideUi": [
             "ytm-single-column-watch-next-results-renderer .related-items-container",
-            "ytm-item-section-renderer[section-identifier=\"related-items\"]",
+            "ytm-item-section-renderer[section-identifier=\"related-items\"]:not(:has(> .related-chips-sentinel))",
+            "ytm-item-section-renderer[section-identifier=\"related-items\"] > :not(.related-chips-sentinel)",
             ".ytp-endscreen-content",
             ".ytp-autonav-endscreen-countdown-overlay"
           ],
           "blockPaths": [],
-          "collapse": []
+          "collapse": [],
+          "collapseUi": [
+            "ytm-item-section-renderer[section-identifier=\"related-items\"]:has(> .related-chips-sentinel)"
+          ]
         },
         "ads": {
           "hide": [],
@@ -269,6 +273,8 @@
             "html[data-less-path^=\"/explore\"] [data-testid=\"primaryColumn\"] [data-testid=\"error-detail\"]",
             "html[data-less-path^=\"/explore\"] [data-testid=\"TopNavBar\"] nav",
             "html[data-less-path^=\"/explore\"] main section",
+            "[data-app-frame] aside section",
+            "[data-testid=\"sidebarColumn\"] section",
             "html[data-less-path^=\"/explore\"] main [role=\"tablist\"]"
           ],
           "blockPaths": [],
@@ -283,7 +289,9 @@
         "search": {
           "hide": [],
           "hideUi": [
-            "a[href=\"/explore\"]"
+            "a[href=\"/explore\"]",
+            "[data-app-frame] aside form[role=\"search\"]",
+            "[data-testid=\"sidebarColumn\"] form[role=\"search\"]"
           ],
           "blockPaths": [
             {
