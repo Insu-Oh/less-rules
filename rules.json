@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "rulesVersion": "2026-12-19.2",
+  "rulesVersion": "2026-12-21.1",
   "minAppVersion": "0.1.0",
   "platforms": {
     "youtube": {
@@ -106,7 +106,8 @@
           "div._abpk:has(svg[aria-label=\"Close\"])",
           "div._abpk:has(svg[aria-label=\"닫기\"])",
           "div._abpk:has(svg[aria-label=\"閉じる\"])",
-          "div._abpk:has(svg[aria-label=\"關閉\"])"
+          "div._abpk:has(svg[aria-label=\"關閉\"])",
+          "div[data-visualcompletion=\"ignore\"]:has(> div > div > div > [role=\"button\"] > div > svg):has(> div > div > div > button[type=\"button\"])"
         ],
         "blockPaths": [],
         "collapse": []
